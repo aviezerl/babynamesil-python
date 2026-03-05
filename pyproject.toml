@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babynamesil"
+version = "0.2.0"
+description = "Israeli baby names dataset (1949-2024) from CBS"
+readme = "README.md"
+license = "CC0-1.0"
+authors = [
+    {name = "Aviezer Lifshitz", email = "aviezer.lifshitz@weizmann.ac.il"}
+]
+keywords = ["baby names", "Israel", "CBS", "demographics", "data", "pandas"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=1.5.0",
+    "pyarrow>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/aviezerl/babynamesIL"
+Documentation = "https://aviezerl.github.io/babynamesIL/"
+Repository = "https://github.com/aviezerl/babynamesIL"
+Issues = "https://github.com/aviezerl/babynamesIL/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+babynamesil = ["data/*.parquet"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
