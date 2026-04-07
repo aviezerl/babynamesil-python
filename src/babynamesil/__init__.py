@@ -35,7 +35,7 @@ import pandas as pd
 if TYPE_CHECKING:
     from pandas import DataFrame
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["load_data", "load_totals", "load_1948", "load_other", "__version__"]
 
 
@@ -95,7 +95,8 @@ def load_totals() -> "DataFrame":
         - name : str
             Baby name in Hebrew
         - total : int
-            Total count across all years (1949-2024)
+            Total count across all years (1949-2024), from CBS source data.
+            Includes all registrations, even from years with fewer than 5 babies.
 
     Examples
     --------
